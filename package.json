@@ -1,0 +1,20 @@
+{
+  "name": "grpc-playground",
+  "private": true,
+  "scripts": {
+    "start": "bash start.sh",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d --remove-orphans",
+    "infra:down": "docker compose -f infra/docker-compose.yml down -v",
+    "infra:logs": "docker compose -f infra/docker-compose.yml logs -f",
+    "db:init": "docker compose -f infra/docker-compose.yml exec -T postgres psql -U postgres -d grpc < infra/postgres/init.sql",
+    "dev:server": "pnpm --filter grpc-server start:dev",
+    "dev:client": "pnpm --filter grpc-client start",
+    "proto:lint": "buf lint packages/proto/src"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  },
+  "packageManager": "pnpm@9.12.3"
+}

@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package orders.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order);
+  rpc ListOrders(ListOrdersRequest) returns (stream Order);
+  rpc BulkCreateOrders(stream CreateOrderRequest) returns (BulkSummary);
+  rpc WatchOrders(stream OrderFilter) returns (stream Order);
+}
+
+message Order {
+  int64 id = 1;
+  string customer = 2;
+  string product = 3;
+  int32 quantity = 4;
+  int32 price_cents = 5;
+  string status = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message CreateOrderRequest {
+  string customer = 1;
+  string product = 2;
+  int32 quantity = 3;
+  int32 price_cents = 4;
+}
+
+message ListOrdersRequest {
+  int32 limit = 1;
+  string customer = 2;
+}
+
+message BulkSummary {
+  int32 created = 1;
+  int32 failed = 2;
+  repeated string errors = 3;
+}
+
+message OrderFilter {
+  string customer = 1;
+  string status = 2;
+  int64 since_id = 3;
+}
